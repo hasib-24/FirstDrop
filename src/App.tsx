@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { AlertCircle, X } from 'lucide-react'
+import { AboutSection } from './components/AboutSection'
 import { PairingCard } from './components/PairingCard'
 import { QuickClipboard } from './components/QuickClipboard'
 import { StatusHeader, type ThemeMode } from './components/StatusHeader'
@@ -369,6 +370,8 @@ export function App() {
           items={engineSnapshot.clipboardItems}
           onSendText={handleSendClipboard}
         />
+
+        <AboutSection />
       </div>
     </div>
   )

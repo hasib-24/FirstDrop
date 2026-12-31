@@ -1,6 +1,8 @@
-# FastDrop
+# FastDrop (HighSpeedDrop)
 
-Ultra-fast, bidirectional local network (LAN / Wi-Fi / Hotspot) peer-to-peer file transfer between mobile and laptop browsers — built with native WebRTC DataChannels, OPFS disk streaming, and zero custom backend servers.
+**Live App:** [https://highspeeddrop.netlify.app/](https://highspeeddrop.netlify.app/)
+
+Ultra-fast, bidirectional local network (LAN / Wi-Fi / Hotspot) peer-to-peer file transfer between mobile and laptop browsers — no USB cable, no app install, no server upload. Built with native WebRTC DataChannels, OPFS disk streaming, and instant Quick Clipboard.
 
 ## Key Architecture
 
