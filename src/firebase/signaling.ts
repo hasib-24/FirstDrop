@@ -131,13 +131,36 @@ function parseCandidate(raw: unknown): SignalingCandidate | null {
 }
 
 export async function getEstimatedServerTime(db: Database): Promise<number> {
-  try {
-    const snap = await get(ref(db, '.info/serverTimeOffset'))
-    const offset = typeof snap.val() === 'number' ? snap.val() : 0
-    return Date.now() + offset
-  } catch {
-    return Date.now()
-  }
+  return new Promise<number>((resolve) => {
+    let settled = false
+    let unsub: Unsubscribe | null = null
+
+    const finish = (offsetMs: number): void => {
+      if (settled) return
+      settled = true
+      clearTimeout(timer)
+      if (unsub) {
+        unsub()
+        unsub = null
+      }
+      resolve(Date.now() + offsetMs)
+    }
+
+    const timer = setTimeout(() => finish(0), 600)
+
+    try {
+      unsub = onValue(
+        ref(db, '.info/serverTimeOffset'),
+        (snap) => {
+          const val: unknown = snap.val()
+          finish(typeof val === 'number' ? val : 0)
+        },
+        () => finish(0),
+      )
+    } catch {
+      finish(0)
+    }
+  })
 }
 
 export interface RoomSession {

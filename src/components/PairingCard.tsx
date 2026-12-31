@@ -214,10 +214,11 @@ export function PairingCard({
               maxLength={6}
               placeholder="000000"
               value={joinInput}
+              disabled={busy || connectionState === 'connecting'}
               onChange={(e) => {
                 const digits = e.target.value.replace(/\D/g, '').slice(0, 6)
                 setJoinInput(digits)
-                if (digits.length === 6 && !busy) {
+                if (digits.length === 6 && !busy && connectionState !== 'connecting') {
                   void onJoinRoom(digits)
                 }
               }}
@@ -227,7 +228,7 @@ export function PairingCard({
             <button
               type="submit"
               data-testid="join-room-btn"
-              disabled={busy || joinInput.length !== 6}
+              disabled={busy || connectionState === 'connecting' || joinInput.length !== 6}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-emerald-500 disabled:cursor-not-allowed disabled:bg-zinc-200 disabled:text-zinc-400 dark:bg-emerald-500 dark:text-zinc-950 dark:hover:bg-emerald-400 dark:disabled:bg-zinc-800 dark:disabled:text-zinc-500"
             >
               Connect to Peer

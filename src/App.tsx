@@ -83,6 +83,7 @@ export function App() {
   const peerManagerRef = useRef<WebRtcPeerManager | null>(null)
   const engineRef = useRef<TransferEngine | null>(null)
   const wakeLockRef = useRef<ScreenWakeLockController | null>(null)
+  const joiningRef = useRef(false)
 
   useEffect(() => {
     let disposed = false
@@ -216,7 +217,8 @@ export function App() {
 
   const handleJoinRoom = useCallback(async (code: string): Promise<void> => {
     const mgr = peerManagerRef.current
-    if (!mgr) return
+    if (!mgr || joiningRef.current) return
+    joiningRef.current = true
     setBusy(true)
     setErrorBanner(null)
     try {
@@ -234,6 +236,7 @@ export function App() {
         setConnectionState('disconnected')
       }
     } finally {
+      joiningRef.current = false
       setBusy(false)
     }
   }, [])

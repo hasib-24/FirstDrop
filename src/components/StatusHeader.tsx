@@ -81,7 +81,7 @@ export function StatusHeader({
               <h1 className="text-lg font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-xl">
                 FastDrop
               </h1>
-              {usingEmulators && (
+              {usingEmulators && import.meta.env.VITE_HIDE_EMULATOR_BADGE !== 'true' && (
                 <span className="rounded-md border border-violet-300 bg-violet-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
                   Emulator
                 </span>

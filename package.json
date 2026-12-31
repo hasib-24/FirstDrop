@@ -13,7 +13,8 @@
     "emulators": "firebase emulators:start --only auth,database --project demo-fastdrop",
     "test:unit": "vitest run tests/protocol.stats.test.ts",
     "test:rules": "firebase emulators:exec --only database --project demo-fastdrop-rules \"vitest run tests/signaling.rules.test.ts\"",
-    "e2e": "node scripts/e2e-verify.mjs"
+    "e2e": "node scripts/e2e-verify.mjs",
+    "demo:record": "node scripts/record-demo.mjs"
   },
   "dependencies": {
     "firebase": "^12.19.0",

@@ -1,8 +1,11 @@
 import { initializeApp, getApps, type FirebaseApp, type FirebaseOptions } from 'firebase/app'
 import {
-  getAuth,
-  signInAnonymously,
+  browserLocalPersistence,
   connectAuthEmulator,
+  getAuth,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  signInAnonymously,
   type Auth,
 } from 'firebase/auth'
 import {
@@ -92,7 +95,16 @@ export function getFirebaseServices(): FirebaseServices {
   const config = buildFirebaseConfig(usingEmulators)
   const existingApps = getApps()
   const app = existingApps.length > 0 && existingApps[0] ? existingApps[0] : initializeApp(config)
-  const auth = getAuth(app)
+  // Use initializeAuth without popupRedirectResolver so mobile browsers never block
+  // Anonymous Auth waiting for external https://apis.google.com/js/api.js scripts.
+  let auth: Auth
+  try {
+    auth = initializeAuth(app, {
+      persistence: [indexedDBLocalPersistence, browserLocalPersistence],
+    })
+  } catch {
+    auth = getAuth(app)
+  }
   const db = getDatabase(app)
 
   if (usingEmulators && !emulatorsConnected) {
@@ -106,10 +118,18 @@ export function getFirebaseServices(): FirebaseServices {
   return cachedServices
 }
 
+let pendingAuthPromise: Promise<string> | null = null
+
 export async function ensureAnonymousAuth(auth: Auth): Promise<string> {
   if (auth.currentUser) {
     return auth.currentUser.uid
   }
-  const credential = await signInAnonymously(auth)
-  return credential.user.uid
+  if (!pendingAuthPromise) {
+    pendingAuthPromise = signInAnonymously(auth)
+      .then((credential) => credential.user.uid)
+      .finally(() => {
+        pendingAuthPromise = null
+      })
+  }
+  return pendingAuthPromise
 }

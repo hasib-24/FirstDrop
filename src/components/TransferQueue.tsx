@@ -165,7 +165,7 @@ export function TransferQueue({
             : 'Pair a device to start sending files'}
         </h3>
         <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Bidirectional queue · Streams 1 GB+ straight to disk via OPFS without RAM
+          Bidirectional queue · Streams large files straight to disk via OPFS without RAM
           crashes
         </p>
 
